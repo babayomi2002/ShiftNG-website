@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.shiftng.app",
+      "sha256_cert_fingerprints": [
+        "67:45:4C:28:D9:99:97:F7:48:61:FA:4C:3B:13:02:50:44:75:A9:A8:FF:DB:1A:98:89:4C:75:FF:89:4B:C6:1E"
+      ]
+    }
+  }
+]
