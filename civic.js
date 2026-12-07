@@ -202,7 +202,7 @@
       return specs.some(function (s) { return C.inSection(c, s.key, lga, ward); });
     });
     // Range counts follow the words and stage, not the ranges themselves.
-    var pool = placed.filter(function (c) { return (!stage || c.s === stage) && matchesWords(c); });
+    var pool = placed.filter(function (c) { return (!stage || C.stageKey(c) === stage) && matchesWords(c); });
     var on = bandsOn();
     var shownPool = pool.filter(function (c) { return !on.length || on.indexOf(band(c.b)) >= 0; });
     var chips = chipsHtml(pool, data.first ? data.bands : null);

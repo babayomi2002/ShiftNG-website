@@ -8,10 +8,17 @@ var Civic = (function () {
     fully_paid: 'Fully paid',
     not_in_latest_budget: 'Not in the latest budget',
     being_paid: 'Being paid',
-    budgeted: 'Budgeted'
+    budgeted: 'Budgeted',
+    listed_no_money: 'Listed, no money'
   };
-  var STAGE_ORDER = ['budgeted', 'being_paid', 'fully_paid', 'sources_disagree', 'residents_confirm', 'not_in_latest_budget'];
+  var STAGE_ORDER = ['budgeted', 'listed_no_money', 'being_paid', 'fully_paid', 'sources_disagree', 'residents_confirm', 'not_in_latest_budget'];
   var PAID_NOTE = 'Money paid, not work done';
+  // A budgeted card whose budget prints no money for the year: "Listed, no
+  // money" (audit PM-26, owner decision D8, 6 Dec 2026). The database still
+  // says "budgeted"; the filter and the app use the same rule (step 110).
+  function stageKey(c) {
+    return c.s === 'budgeted' && !(c.b > 0) ? 'listed_no_money' : c.s;
+  }
   var SECTOR_LABEL = {
     agriculture: 'Agriculture', energy: 'Energy', transport: 'Roads and transport', water: 'Water',
     government: 'Government', security: 'Security', economy: 'Economy', environment: 'Environment',
@@ -63,6 +70,9 @@ var Civic = (function () {
     // The government's own report can show money paid on a line with no
     // budget, or more paid than budgeted: say so, never hide it.
     if (!c.b && (c.p || 0) > 0) return paid + ' paid · no budget printed';
+    if (stageKey(c) === 'listed_no_money') {
+      return c.y ? 'Listed in the ' + c.y + ' budget with no money for ' + c.y : 'Listed in the budget with no money for the year';
+    }
     if (!budget) return null;
     if ((c.p || 0) > c.b) return paid + ' paid against a ' + budget + ' budget (' + Math.round((c.p / c.b) * 100) + '%)';
     switch (c.s) {
@@ -78,7 +88,7 @@ var Civic = (function () {
 
   function stageNote(c) {
     switch (c.s) {
-      case 'budgeted': return 'No spending reported yet';
+      case 'budgeted': return stageKey(c) === 'listed_no_money' ? null : 'No spending reported yet';
       case 'fully_paid': return 'Is it finished? Residents can say in the ShiftNG app';
       case 'not_in_latest_budget': return c.y ? 'Not in the ' + (c.y + 1) + ' budget' : 'Not in the latest budget';
       case 'sources_disagree': return 'Residents say work has not started';
@@ -99,7 +109,8 @@ var Civic = (function () {
   }
 
   function stagePill(c) {
-    return c.s ? '<span class="stage stage-' + esc(c.s) + '">' + esc(STAGE_LABEL[c.s]) + '</span>' : '';
+    var k = stageKey(c);
+    return k && STAGE_LABEL[k] ? '<span class="stage stage-' + esc(k) + '">' + esc(STAGE_LABEL[k]) + '</span>' : '';
   }
 
   function bar(c, big) {
@@ -172,6 +183,6 @@ var Civic = (function () {
   return {
     STAGE_LABEL: STAGE_LABEL, STAGE_ORDER: STAGE_ORDER, SECTOR_LABEL: SECTOR_LABEL, PAID_NOTE: PAID_NOTE,
     esc: esc, naira: naira, pageRef: pageRef, whoPays: whoPays, sourceLine: sourceLine, moneyLine: moneyLine,
-    stageNote: stageNote, stagePill: stagePill, bar: bar, card: card, inSection: inSection, placeLine: placeLine
+    stageNote: stageNote, stagePill: stagePill, stageKey: stageKey, bar: bar, card: card, inSection: inSection, placeLine: placeLine
   };
 })();

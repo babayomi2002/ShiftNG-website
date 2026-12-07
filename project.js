@@ -103,7 +103,7 @@
 
     main.innerHTML = html;
     document.getElementById('share').addEventListener('click', function () {
-      var text = p.t + (p.s ? ' — ' + C.STAGE_LABEL[p.s] + (C.moneyLine(p) ? ': ' + C.moneyLine(p) : '') : '') +
+      var text = p.t + (p.s ? ' — ' + C.STAGE_LABEL[C.stageKey(p)] + (C.moneyLine(p) ? ': ' + C.moneyLine(p) : '') : '') +
         (source ? '\nSource: ' + source : '');
       var shareUrl = location.origin + location.pathname + '?id=' + encodeURIComponent(p.i);
       if (navigator.share) {

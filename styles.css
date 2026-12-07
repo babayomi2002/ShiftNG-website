@@ -357,6 +357,7 @@ section.alt .card { background: var(--bg); }
 }
 .stage { font-size: 12px; font-weight: 800; border-radius: 6px; padding: 3px 8px; white-space: nowrap; flex-shrink: 0; }
 .stage-budgeted, .stage-not_in_latest_budget { background: #EDF0F3; color: var(--muted); }
+.stage-listed_no_money { background: var(--white); color: var(--muted); border: 1px solid #CBD5E0; }
 .stage-being_paid { background: var(--gold-tint); color: var(--green-dark); }
 .stage-fully_paid { background: var(--green-tint); color: var(--green); }
 .stage-residents_confirm { background: var(--leaf); color: var(--white); }
