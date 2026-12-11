@@ -423,3 +423,12 @@ section.alt .card { background: var(--bg); }
 .page-btn[aria-current="page"] { background: var(--green); border-color: var(--green); color: var(--white); cursor: default; }
 .page-btn[disabled]:not([aria-current]) { opacity: 0.4; cursor: default; }
 .pager-gap { padding: 6px 2px; color: var(--muted); }
+
+/* Elections page: seats on the ballot, by state */
+.seats-by-state { margin-top: 12px; }
+.seats-by-state summary { cursor: pointer; padding: 6px 0; }
+.table-scroll { overflow-x: auto; }
+@media (max-width: 600px) {
+  .prose table.state-seats { font-size: 13px; }
+  .prose table.state-seats th, .prose table.state-seats td { padding: 6px 5px; }
+}
